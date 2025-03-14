@@ -1,0 +1,7 @@
+{
+  "board-size": 240,
+  "resolution": {
+    "default": 18,
+    "minimum": 16
+  }
+}

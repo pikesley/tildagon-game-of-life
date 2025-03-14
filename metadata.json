@@ -1,0 +1,5 @@
+{
+    "name": "GameOfLife",
+    "path": "apps.game_of_life.app",
+    "callable": "GameOfLife"
+  }
