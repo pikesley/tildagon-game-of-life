@@ -1,8 +1,12 @@
 from math import floor
 from random import randint
 
+try:
+    from ..common.conf import conf
+except ImportError:
+    from common.conf import conf
+
 from .cell import Cell
-from .conf import conf, patterns_data
 
 
 class Board:
@@ -12,13 +16,16 @@ class Board:
         """Construct."""
         self.resolution = resolution
         self.hue = hue
-        self.cell_size = conf["board-size"] / resolution
+        self.conf = conf(__file__)
+        self.cell_size = self.conf["board-size"] / resolution
 
         self.cells = []
         for x in range(int(self.resolution)):
             self.cells.append([])
             for y in range(int(self.resolution)):
-                self.cells[-1].append(Cell(x=x, y=y, size=self.cell_size, hue=self.hue))
+                self.cells[-1].append(
+                    Cell(x=x, y=y, size=self.cell_size, conf=self.conf, hue=self.hue)
+                )
 
     def randomise(self):
         """Randomise ourself."""
@@ -54,6 +61,7 @@ class Board:
     def from_pattern(cls, resolution, pattern, hue=1.0):
         """From a pattern."""
         brd = Board(resolution=resolution, hue=hue)
+        patterns_data = conf(__file__, "conf/patterns.json")
         pattern_data = patterns_data[pattern]
 
         x_offset = floor((resolution - len(pattern_data[0])) / 2)

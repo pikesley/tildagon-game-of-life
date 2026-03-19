@@ -7,11 +7,13 @@ from tildagonos import tildagonos
 
 import app
 
-from .lib.background import Background
+from .common.background import Background
+from .common.conf import conf
+from .common.gamma import gamma_corrections
+from .common.rgb_from_hue import rgb_from_hue
 from .lib.board import Board
-from .lib.conf import conf, patterns_data
-from .lib.gamma import gamma_corrections
-from .pikesley.rgb_from_hue.rgb_from_hue import rgb_from_hue
+
+# from .lib.patterns_conf import patterns_data
 
 
 class GameOfLife(app.App):
@@ -21,7 +23,9 @@ class GameOfLife(app.App):
         """Construct."""
         eventbus.emit(PatternDisable())
         self.button_states = Buttons(self)
-        self.resolution = conf["resolution"]["default"]
+        self.conf = conf(__file__)
+        self.resolution = self.conf["resolution"]["default"]
+        patterns_data = conf(__file__, "conf/patterns.json")
         self.patterns = list(patterns_data.keys())
         self.patterns_index = 0
         self.randomise()
@@ -55,7 +59,7 @@ class GameOfLife(app.App):
         """Bump res."""
         if direction == "up":
             self.resolution += 1
-        if direction == "down" and self.resolution > conf["resolution"]["minimum"]:
+        if direction == "down" and self.resolution > self.conf["resolution"]["minimum"]:
             self.resolution -= 1
 
         if self.mode == "RANDOM":
@@ -142,6 +146,13 @@ class GameOfLife(app.App):
 
         for index in range(12):
             tildagonos.leds[index + 1] = colour
+
+        colour = [
+            gamma_corrections[int(c * brightness * 255)] for c in rgb_from_hue(self.hue + 0.5)
+        ]
+
+        for index in range(6):
+            tildagonos.leds[index + 13] = colour
 
         tildagonos.leds.write()
 

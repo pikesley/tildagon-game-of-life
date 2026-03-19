@@ -1,17 +1,16 @@
 try:
-    from ..pikesley.rgb_from_hue.rgb_from_hue import rgb_from_hue
-    from .conf import conf
+    from ..common.rgb_from_hue import rgb_from_hue
 
 except ImportError:
-    from lib.conf import conf
-    from pikesley.rgb_from_hue.rgb_from_hue import rgb_from_hue
+    from common.colour_tools import rgb_from_hue
 
 
 class Cell:
     """A Cell."""
 
-    def __init__(self, x, y, size, hue=1):
+    def __init__(self, x, y, size, conf, hue=1):
         """Construct."""
+        self.conf = conf
         self.hue = hue
         self.x = x
         self.y = y
@@ -24,8 +23,8 @@ class Cell:
         """Draw."""
         if self.state == 1:
             ctx.translate(
-                -(conf["board-size"] / 2) + self.x * self.size,
-                -(conf["board-size"] / 2) + self.y * self.size,
+                -(self.conf["board-size"] / 2) + self.x * self.size,
+                -(self.conf["board-size"] / 2) + self.y * self.size,
             )
 
             ctx.rgb(*rgb_from_hue(self.hue))
