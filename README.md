@@ -1,3 +1,7 @@
-# GameOfLife
+# Conway's Game of Life
 
-* run `python scripts/replace_game_of_life.py`
+## Buttons:
+
+| Confirm         | Right                               | Up                  | Down                |
+| --------------- | ----------------------------------- | ------------------- | ------------------- |
+| Randomise board | Step through preset starting boards | Increase resolution | Decrease resolution |
